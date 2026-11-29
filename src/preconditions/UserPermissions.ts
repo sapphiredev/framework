@@ -14,19 +14,17 @@ import { AllFlowsPrecondition } from '../lib/structures/Precondition';
 import { CorePrecondition as ClientPrecondition, type PermissionPreconditionContext } from './ClientPermissions';
 
 export class CorePrecondition extends AllFlowsPrecondition {
-	private readonly dmChannelPermissions = new PermissionsBitField(
-		~new PermissionsBitField([
-			PermissionFlagsBits.AddReactions,
-			PermissionFlagsBits.AttachFiles,
-			PermissionFlagsBits.EmbedLinks,
-			PermissionFlagsBits.ReadMessageHistory,
-			PermissionFlagsBits.SendMessages,
-			PermissionFlagsBits.UseExternalEmojis,
-			PermissionFlagsBits.ViewChannel,
-			PermissionFlagsBits.UseExternalStickers,
-			PermissionFlagsBits.MentionEveryone
-		]).bitfield & PermissionsBitField.All
-	).freeze();
+	private readonly dmChannelPermissions = new PermissionsBitField([
+		PermissionFlagsBits.AddReactions,
+		PermissionFlagsBits.AttachFiles,
+		PermissionFlagsBits.EmbedLinks,
+		PermissionFlagsBits.ReadMessageHistory,
+		PermissionFlagsBits.SendMessages,
+		PermissionFlagsBits.UseExternalEmojis,
+		PermissionFlagsBits.ViewChannel,
+		PermissionFlagsBits.UseExternalStickers,
+		PermissionFlagsBits.MentionEveryone
+	]).freeze();
 
 	public messageRun(message: Message, _command: Command, context: PermissionPreconditionContext): AllFlowsPrecondition.Result {
 		const required = context.permissions ?? new PermissionsBitField();

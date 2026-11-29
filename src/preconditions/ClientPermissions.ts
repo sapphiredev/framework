@@ -18,18 +18,16 @@ export interface PermissionPreconditionContext extends AllFlowsPrecondition.Cont
 }
 
 export class CorePrecondition extends AllFlowsPrecondition {
-	private readonly dmChannelPermissions = new PermissionsBitField(
-		~new PermissionsBitField([
-			//
-			PermissionFlagsBits.AddReactions,
-			PermissionFlagsBits.AttachFiles,
-			PermissionFlagsBits.EmbedLinks,
-			PermissionFlagsBits.ReadMessageHistory,
-			PermissionFlagsBits.SendMessages,
-			PermissionFlagsBits.UseExternalEmojis,
-			PermissionFlagsBits.ViewChannel
-		]).bitfield & PermissionsBitField.All
-	).freeze();
+	private readonly dmChannelPermissions = new PermissionsBitField([
+		//
+		PermissionFlagsBits.AddReactions,
+		PermissionFlagsBits.AttachFiles,
+		PermissionFlagsBits.EmbedLinks,
+		PermissionFlagsBits.ReadMessageHistory,
+		PermissionFlagsBits.SendMessages,
+		PermissionFlagsBits.UseExternalEmojis,
+		PermissionFlagsBits.ViewChannel
+	]).freeze();
 
 	public async messageRun(message: Message, _: Command, context: PermissionPreconditionContext): AllFlowsPrecondition.AsyncResult {
 		const required = context.permissions ?? new PermissionsBitField();
