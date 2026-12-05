@@ -7,18 +7,18 @@ describe('DM fallback permissions', () => {
 	const clientPrecondition = new ClientPermissionsPrecondition({ name: 'ClientPermissions', path: '', root: process.cwd(), store: null as never });
 
 	test('GIVEN the DM fallback set THEN it does not contain Administrator', () => {
-		expect(userPrecondition.dmChannelPermissions.has(PermissionFlagsBits.Administrator, false)).toBe(false);
-		expect(clientPrecondition.dmChannelPermissions.has(PermissionFlagsBits.Administrator, false)).toBe(false);
+		expect(userPrecondition['dmChannelPermissions'].has(PermissionFlagsBits.Administrator)).toBe(false);
+		expect(clientPrecondition['dmChannelPermissions'].has(PermissionFlagsBits.Administrator)).toBe(false);
 	});
 
 	test('GIVEN a guild-only requirement in DMs THEN missing() reports it', () => {
-		expect(userPrecondition.dmChannelPermissions.missing(PermissionFlagsBits.BanMembers)).toContain('BanMembers');
-		expect(userPrecondition.dmChannelPermissions.missing(PermissionFlagsBits.KickMembers)).toContain('KickMembers');
-		expect(clientPrecondition.dmChannelPermissions.missing(PermissionFlagsBits.BanMembers)).toContain('BanMembers');
+		expect(userPrecondition['dmChannelPermissions'].missing(PermissionFlagsBits.BanMembers)).toContain('BanMembers');
+		expect(userPrecondition['dmChannelPermissions'].missing(PermissionFlagsBits.KickMembers)).toContain('KickMembers');
+		expect(clientPrecondition['dmChannelPermissions'].missing(PermissionFlagsBits.BanMembers)).toContain('BanMembers');
 	});
 
 	test('GIVEN a DM-safe requirement in DMs THEN missing() is empty', () => {
-		expect(userPrecondition.dmChannelPermissions.missing(PermissionFlagsBits.SendMessages)).toEqual([]);
-		expect(clientPrecondition.dmChannelPermissions.missing(PermissionFlagsBits.ViewChannel)).toEqual([]);
+		expect(userPrecondition['dmChannelPermissions'].missing(PermissionFlagsBits.SendMessages)).toEqual([]);
+		expect(clientPrecondition['dmChannelPermissions'].missing(PermissionFlagsBits.ViewChannel)).toEqual([]);
 	});
 });
