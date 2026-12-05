@@ -28,12 +28,11 @@
 		"@sapphire/discord-utilities": "^5.0.0",
 		"@sapphire/discord.js-utilities": "^8.0.0",
 		"@sapphire/lexure": "^2.0.0",
-		"@sapphire/pieces": "^4.4.1",
+		"@sapphire/pieces": "^5.0.1",
 		"@sapphire/ratelimits": "^3.0.0",
-		"@sapphire/result": "^3.0.0",
+		"@sapphire/result": "^3.1.0",
 		"@sapphire/stopwatch": "^2.0.0",
-		"@sapphire/utilities": "^4.0.0",
-		"discord-api-types": "^0.38.59"
+		"@sapphire/utilities": "^4.0.0"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^21.2.4",
