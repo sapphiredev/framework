@@ -5,11 +5,9 @@ All notable changes to this project will be documented in this file.
 # [6.0.0](https://github.com/sapphiredev/framework/compare/v5.5.1...v6.0.0) - (2026-12-05)
 
 ## 🐛 Bug Fixes
-
 - **preconditions:** Use the actual DM permission set instead of its complement ([c12b47c](https://github.com/sapphiredev/framework/commit/c12b47c620bccafa22f65229de9ebda61f29651a)) ([#878](https://github.com/sapphiredev/framework/pull/878) by @0x969)
 
 ## 🚀 Features
-
 - Ship as ESM only and require Node.js 24 ([9906c96](https://github.com/sapphiredev/framework/commit/9906c964556093454770bbc98db0838dde3e866d)) ([#874](https://github.com/sapphiredev/framework/pull/874) by @favna)
   - 💥 **BREAKING CHANGE:** `@sapphire/framework` is now ESM only. The `require` export
 condition and the `dist/cjs` and `dist/esm` builds are removed; the package
@@ -18,86 +16,50 @@ consumers must migrate to ESM `import` or use `require(esm)` support.
   - 💥 **BREAKING CHANGE:** the minimum supported runtime is now Node.js 24 and npm 11.
   - 💥 **BREAKING CHANGE:** `@sapphire/pieces` is upgraded to v5, so plugins and custom
 stores or pieces must be compatible with `@sapphire/pieces` v5.
-
-closes  #858
-  - 💥 **closes #** 860
-  - 💥 **closes #** 862
-  - 💥 **closes #** 864
-  - 💥 **closes #** 867
-  - 💥 **closes #** 868
-  - 💥 **closes #** 869
-  - 💥 **closes #** 870
-  - 💥 **closes #** 873
-
 * refactor(types): remove deprecated Context types in Command, InteractionHandler, and Listener
   - 💥 **BREAKING CHANGE:** the deprecated `Context` type aliases on `Command`, `Listener`,
 `InteractionHandler`, `MessageCommand`, `ChatInputCommand`, `ContextMenuCommand`
 and `AutocompleteCommand` are removed; use `LoaderContext` instead.
-
-* refactor(errors): update documentation comments
-
-* Replace `@property` with `@remarks` for clarity in error classes.
-* Change `@default` to `@defaultValue` for consistency in options documentation.
-* Ensure all relevant classes and interfaces reflect these changes.
-
 * feat(errors)!: unify legacy run-in precondition identifiers
   - 💥 **BREAKING CHANGE:** remove deprecated `Identifiers.PreconditionDMOnly`, `PreconditionGuildNewsOnly`,
 `PreconditionGuildNewsThreadOnly`, `PreconditionGuildOnly`, `PreconditionGuildPrivateThreadOnly`,
 `PreconditionGuildPublicThreadOnly`, `PreconditionGuildTextOnly`, `PreconditionGuildVoiceOnly` and
 `PreconditionThreadOnly` members. Legacy channel preconditions now emit
 `Identifiers.PreconditionRunIn` instead of their precondition-specific identifiers.
-
-* refactor(listeners): update error handling comments
-
 * feat(application-commands)!: remove deprecated command ID fields
   - 💥 **BREAKING CHANGE:** remove `ApplicationCommandRegistry.globalCommandId` and
 `ApplicationCommandRegistry.guildCommandIds`. Use `globalChatInputCommandIds` or
 `globalContextMenuCommandIds` for global IDs, and `guildIdToChatInputCommandIds` or
 `guildIdToContextMenuCommandIds` for guild IDs.
-
-* test(emoji): update error handling assertions in tests
-
-* refactor(args, listener): update callback handling and linting
-
-* refactor(preconditions): remove deprecated preconditions and clean up imports
-
-* Updated imports in _load.ts to reflect the removals.
 * Simplified CorePreconditions by consolidating to only necessary preconditions.
   - 💥 **BREAKING CHANGE:** Removed deprecated preconditions: DMOnly, GuildNewsOnly,
 GuildNewsThreadOnly, GuildOnly, GuildPrivateThreadOnly,
 GuildPublicThreadOnly, GuildTextOnly, GuildThreadOnly, GuildVoiceOnly.
-
-* chore(dependencies): upgrade @sapphire/pieces to v5.0.1
-
-* fix(deps)!: update sapphire dependencies to new major versions
-
-Upgrade the remaining Sapphire packages and development tooling, and fix
-the module setting used for typechecking. Downgrade `@sapphire/pieces` to v4.
   - 💥 **BREAKING CHANGE:** the framework now uses and re-exports `@sapphire/result` v3
 and `@sapphire/pieces` v5 instead of v2 and v4 respectively. Consumers using
 these APIs may need to update their integrations.
-  - 💥 **Refs #** 874
-
+--
+* refactor(errors): update documentation comments
+* Replace `@property` with `@remarks` for clarity in error classes.
+* Change `@default` to `@defaultValue` for consistency in options documentation.
+* Ensure all relevant classes and interfaces reflect these changes.
+* refactor(listeners): update error handling comments
+* test(emoji): update error handling assertions in tests
+* refactor(args, listener): update callback handling and linting
+* refactor(preconditions): remove deprecated preconditions and clean up imports
+* Updated imports in _load.ts to reflect the removals.
+* chore(dependencies): upgrade @sapphire/pieces to v5.0.1
+* fix(deps)!: update sapphire dependencies to new major versions
 * style(Command): improve import formatting and eslint rules
-
 * docs(README): update features section for clarity and detail
-
 * fix(CorePreMessageParser): use substring for mention ID extraction
-
 * fix(CorePreMessageParser): improve prefix matching logic
-
 * fix: bump dependencies
-
 * chore: update dev deps
-
 * chore: update dependencies
-
 * Upgraded several packages to their latest versions
 * Removed deprecated dependencies
 * Ensured compatibility with the latest Node.js version
-
----------
-  - 💥 **Co-authored-by:** Jeroen-Claasens <Jeroen.Claasens@prorail.nl>
 
 # [5.5.1](https://github.com/sapphiredev/framework/compare/v5.5.0...v5.5.1) - (2026-08-22)
 
